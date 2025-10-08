@@ -1,0 +1,138 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home - College of Commerce, Arts & Science {% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+<link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet" />
+<style>
+  /* Container to match custom chat */
+  #n8n-chat {
+    width: 500px;       /* same max-width as custom chat */
+    margin: 30px auto;  /* center with top margin */
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    font-family: Arial, sans-serif;
+  }
+
+  /* Override chat widget fixed/floating style */
+  .chat-window {
+    position: relative !important;
+    height: 600px !important; /* adjust height fitting your design */
+    box-shadow: none !important;
+    border-radius: 10px !important;
+  }
+
+  /* Optional styling to better match your UI */
+  .chat-header {
+    background: #007bff !important;
+    color: #fff !important;
+    border-radius: 10px 10px 0 0 !important;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="home-container">
+    <!-- Notice Board (Left Side) -->
+    <aside class="notice-board">
+        <div class="notice-header">
+            <h2><i class="fas fa-bullhorn"></i> Notice Board</h2>
+            {% if user.is_staff %}
+            {% endif %}
+        </div>
+        <div class="notices-list">
+            {% for notice in notices %}
+                <div class="notice-item {% if notice.is_important %}important{% endif %}">
+                    <div class="notice-content">
+                        <h3 class="notice-title">
+                            {% if notice.is_important %}
+                                <i class="fas fa-exclamation-triangle"></i>
+                            {% endif %}
+                            {{ notice.title }}
+                        </h3>
+                        <p class="notice-text">{{ notice.content|truncatewords:20 }}</p>
+                        <div class="notice-meta">
+                            <span class="notice-date">
+                                <i class="fas fa-calendar"></i>
+                                {{ notice.created_at|date:"M d, Y" }}
+                            </span>
+                            <span class="notice-author">
+                                <i class="fas fa-user"></i>
+                                {{ notice.created_by.username }}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="no-notices">
+                    <i class="fas fa-info-circle"></i>
+                    <p>No notices available</p>
+                </div>
+            {% endfor %}
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <section class="main-section">
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <div class="hero-content">
+                <h1>Smart Student Portal</h1>
+                <p class="hero-subtitle">Empowering Minds, Shaping Futures</p>
+                <div class="hero-buttons">
+                    <a href="{% url 'resources' %}" class="btn btn-primary">
+                        <i class="fas fa-book"></i> Explore Resources
+                    </a>
+                    <a href="{% url 'courses' %}" class="btn btn-secondary">
+                        <i class="fas fa-graduation-cap"></i> Certifications
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- n8n Chat Widget Container: aligns with your custom chat -->
+        <div id="n8n-chat"></div>
+
+        <!-- Courses Section -->
+        <section id="courses" class="courses" aria-label="Courses">
+          <h2>Courses</h2>
+          <div class="course-grid">
+            <div class="course" role="button" tabindex="0" onclick="openCourse('BCA')" onkeypress="if(event.key==='Enter')openCourse('BCA')">
+              <h3>BCA</h3>
+              <p class="muted">Notes · PYQs · Resources</p>
+            </div>
+            <div class="course" role="button" tabindex="0" onclick="openCourse('BCom')" onkeypress="if(event.key==='Enter')openCourse('BCom')">
+              <h3>BBA</h3>
+              <p class="muted">Notes · PYQs · Resources</p>
+            </div>
+            <div class="course" role="button" tabindex="0" onclick="openCourse('Mass Communication')" onkeypress="if(event.key==='Enter')openCourse('Mass Communication')">
+              <h3>Mass Communication</h3>
+              <p class="muted">Notes · PYQs · Resources</p>
+            </div>
+          </div>
+        </section>
+    </section>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script type="module">
+  import { createChat } from "https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js";
+
+  createChat({
+    webhookUrl: "http://localhost:5678/webhook/7dd868ee-12a9-4246-9547-4b0b3ee457e5/chat",
+    target: "#n8n-chat",
+    mode: "window",                      // 'window' mode for embeddable static chat
+    openOnStart: true,                   // Opens chat automatically
+    showWelcomeScreen: false,
+    initialMessages: [
+      "Hi! I'm your AI assistant. Ask me about Notes, PYQs, Sample papers, Courses, Internships!"
+    ]
+  });
+</script>
+{% endblock %}
+

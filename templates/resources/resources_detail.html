@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ subject.name }} - Resources{% endblock %}
+
+{% block content %}
+<div class="resources-container">
+    <div class="page-header">
+        <h1><i class="fas fa-folder-open"></i> {{ subject.name }} ({{ subject.code }})</h1>
+        <p>{{ course.name }} - {{ part }}</p>
+    </div>
+
+    <!-- Notes -->
+    {% if notes %}
+        <section class="resource-section">
+            <h3>📘 Study Notes</h3>
+            <div class="course-grid">
+                {% for note in notes %}
+                    <a href="{{ note.file.url }}" download class="course">
+                        <h4>{{ note.title }}</h4>
+                        <p class="muted">{{ note.description|truncatewords:10 }}</p>
+                    </a>
+                {% endfor %}
+            </div>
+        </section>
+    {% endif %}
+
+    <!-- PYQs -->
+    {% if pyqs %}
+        <section class="resource-section">
+            <h3>📄 Previous Year Questions</h3>
+            <div class="course-grid">
+                {% for pyq in pyqs %}
+                    <a href="{{ pyq.file.url }}" download class="course">
+                        <h4>{{ pyq.title }}</h4>
+                        <p class="muted">{{ pyq.description|truncatewords:10 }}</p>
+                    </a>
+                {% endfor %}
+            </div>
+        </section>
+    {% endif %}
+
+    <!-- Sample Papers -->
+    {% if sample_papers %}
+        <section class="resource-section">
+            <h3>📝 Sample Papers</h3>
+            <div class="course-grid">
+                {% for paper in sample_papers %}
+                    <a href="{{ paper.file.url }}" download class="course">
+                        <h4>{{ paper.title }}</h4>
+                        <p class="muted">{{ paper.description|truncatewords:10 }}</p>
+                    </a>
+                {% endfor %}
+            </div>
+        </section>
+    {% endif %}
+
+    <!-- Syllabus -->
+    {% if syllabus %}
+        <section class="resource-section">
+            <h3>📋 Syllabus</h3>
+            <div class="course-grid">
+                {% for syl in syllabus %}
+                    <a href="{{ syl.file.url }}" download class="course">
+                        <h4>{{ syl.title }}</h4>
+                        <p class="muted">{{ syl.description|truncatewords:10 }}</p>
+                    </a>
+                {% endfor %}
+            </div>
+        </section>
+    {% endif %}
+
+    <!-- Assignments -->
+    {% if assignments %}
+        <section class="resource-section">
+            <h3>✏️ Assignments</h3>
+            <div class="course-grid">
+                {% for assignment in assignments %}
+                    <a href="{{ assignment.file.url }}" download class="course">
+                        <h4>{{ assignment.title }}</h4>
+                        <p class="muted">{{ assignment.description|truncatewords:10 }}</p>
+                    </a>
+                {% endfor %}
+            </div>
+        </section>
+    {% endif %}
+
+    <div class="text-center mt-4">
+     <a href="{% url 'subjects' course_slug=course.slug part=part %}" class="btn btn-outline-primary">← Back to Subjects</a>
+    </div>
+</div>
+{% endblock %}

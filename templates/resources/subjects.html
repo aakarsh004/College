@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ course.name }} - {{ part }} - Subjects{% endblock %}
+
+{% block content %}
+<div class="resources-container">
+    <div class="page-header">
+        <h1><i class="fas fa-list"></i> {{ part }} - {{ course.name }}</h1>
+        <p>Select a subject to view resources</p>
+    </div>
+
+    <section id="subjects" class="courses" aria-label="Subjects">
+        <h2>Available Subjects</h2>
+        <div class="course-grid">
+            {% for subject in subjects %}
+                <a href="{% url 'resources_detail' course_slug=course_slug part=part subject_id=subject.id %}" class="course">
+                    <h3>{{ subject.name }}</h3>
+                    <p class="muted">{{ subject.code }}</p>
+                </a>
+            {% empty %}
+                <p>No subjects available for this semester.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+    <div class="text-center mt-4">
+        <a href="{% url 'parts' course_slug %}" class="btn btn-outline-primary">← Back to Semesters</a>
+    </div>
+</div>
+{% endblock %}

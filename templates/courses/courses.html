@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Courses - COCAS{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/courses.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="courses-container">
+    <div class="page-header">
+        <h1><i class="fas fa-graduation-cap"></i> Certifications</h1>
+        <p></p>
+    </div>
+<div class="certification-section">
+    <h2 class="section-title">Top Certification Courses</h2>
+
+    <div class="certification-grid">
+        <!-- Microsoft Card -->
+        <div class="cert-card">
+            <img src="{% static 'images/microsoft.jpeg' %}" alt="Microsoft Logo" class="cert-logo">
+            <h3>Microsoft Certifications</h3>
+            <a href="https://learn.microsoft.com/en-us/training/browse/" target="_blank" class="cert-btn">Explore</a>
+        </div>
+
+        <!-- Google Card -->
+        <div class="cert-card">
+            <img src="{% static 'images/goggle.jpeg' %}" alt="Google Logo" class="cert-logo">
+            <h3>Google Certifications</h3>
+            <a href="https://www.coursera.org/browse" target="_blank" class="cert-btn">Explore</a>
+        </div>
+
+        <!-- Amazon -->
+        <div class="cert-card">
+            <img src="{% static 'images/aws.jpeg' %}" alt="AWS Logo" class="cert-logo">
+            <h3>AWS Certifications</h3>
+            <a href="https://aws.amazon.com/certification/" target="_blank" class="cert-btn">Explore</a>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

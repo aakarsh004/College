@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Internships - COCAS{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/internships.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="internships-container">
+    <div class="page-header">
+        <h1><i class="fas fa-briefcase"></i> Internship Opportunities</h1>
+        <p></p>
+    </div>
+
+    <!-- Internship Cards -->
+    <div class="internships-grid">
+
+        <!-- Microsoft -->
+        <div class="internship-card">
+            <div class="internship-image">
+                <img src="/media/co/microsoft.jpeg" alt="Microsoft Internship">
+            </div>
+            <div class="internship-content">
+                <h3 class="internship-title">Microsoft</h3>
+                <p class="internship-description">Explore internships and certifications from Microsoft.</p>
+                <a href="https://learn.microsoft.com/en-us/training/browse/" 
+                   target="_blank" class="btn internship-btn">
+                    View Internship
+                </a>
+            </div>
+        </div>
+
+        <!-- Google -->
+        <div class="internship-card">
+            <div class="internship-image">
+                <img src="/media/co/google.png" alt="Google Internship">
+            </div>
+            <div class="internship-content">
+                <h3 class="internship-title">Google</h3>
+                <p class="internship-description">Grow your skills with Google internships and learning paths.</p>
+                <a href="https://www.coursera.org/browse" 
+                   target="_blank" class="btn internship-btn">
+                    View Internship
+                </a>
+            </div>
+        </div>
+
+        <!-- Amazon -->
+        <div class="internship-card">
+            <div class="internship-image">
+                <img src="/media/co/amazon.png" alt="Amazon Internship">
+            </div>
+            <div class="internship-content">
+                <h3 class="internship-title">Amazon</h3>
+                <p class="internship-description">Join Amazon’s global internship and skill programs.</p>
+                <a href="https://www.amazon.jobs/en/" 
+                   target="_blank" class="btn internship-btn">
+                    View Internship
+                </a>
+            </div>
+        </div>
+
+        <!-- Infosys -->
+        <div class="internship-card">
+            <div class="internship-image">
+                <img src="/media/co/infosys.png" alt="Infosys Internship">
+            </div>
+            <div class="internship-content">
+                <h3 class="internship-title">Infosys</h3>
+                <p class="internship-description">Discover career opportunities with Infosys internships.</p>
+                <a href="https://www.infosys.com/careers/internships.html" 
+                   target="_blank" class="btn internship-btn">
+                    View Internship
+                </a>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

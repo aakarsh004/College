@@ -1,0 +1,19 @@
+/* Courses */
+    .courses{margin:34px 0}
+    .courses h2{font-size:24px;text-align:center;margin-bottom:18px}
+    .course-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .course{
+      background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
+      border-radius:12px;padding:20px;text-align:center;cursor:pointer;transition:transform .18s, box-shadow .18s;
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    .course:hover{transform:translateY(-6px);box-shadow:0 14px 34px rgba(2,6,23,0.6)}
+    .course h3{margin:0;font-size:18px;color:var(--accent)}
+    .course p{margin:8px 0 0;color:var(--muted);font-size:13px}
+
+    /* course modal */
+    .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.45);display:none;align-items:center;justify-content:center;z-index:1400;padding:18px}
+    .modal{max-width:680px;width:100%;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border-radius:12px;padding:22px;border:1px solid rgba(255,255,255,0.04)}
+    .modal h3{margin:0 0 6px}
+    .modal .options{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    .opt{padding:12px 14px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.04);cursor:pointer;font-weight:700}

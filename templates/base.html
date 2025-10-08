@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}COCAS{% endblock %}</title>
+    
+    {% load static %}
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    <link rel="stylesheet" href="{% static 'css/responsive.css' %}">
+    {% block extra_css %}{% endblock %}
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <!-- Logo and College Name -->
+                <div class="logo-section">
+    {% if college_info and college_info.logo %}
+        <a href="{% url 'home' %}">
+            <img src="{{ college_info.logo.url }}" alt="{{ college_info.name|default:'College of Commerce , Arts & Science' }}" class="college-logo">
+        </a>
+    {% endif %}
+    <div class="college-info">
+        <h1 class="college-name">{{ college_info.name|default:"College of Commerce , Arts & Science" }}</h1>
+    </div>
+</div>
+
+                <!-- Navigation -->
+                <nav class="main-nav">
+                    <ul class="nav-links">
+                        <li><a href="{% url 'home' %}" class="nav-link">Home</a></li>
+                        <li><a href="{% url 'resources' %}" class="nav-link">Courses</a></li>
+                        <li><a href="{% url 'courses' %}" class="nav-link">Certifications</a></li>
+                        <li><a href="{% url 'internships' %}" class="nav-link">Internships</a></li>
+                        <li><a href="{% url 'add_notice' %}" class="nav-link admin-link">Admin</a></li>
+                    </ul>
+                    
+                    <!-- Mobile Menu Toggle -->
+                    <div class="mobile-menu-toggle">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Mobile Navigation -->
+    <nav class="mobile-nav">
+        <ul class="mobile-nav-links">
+            <li><a href="{% url 'home' %}" class="mobile-nav-link">Home</a></li>
+            <li><a href="{% url 'resources' %}" class="mobile-nav-link">Resources</a></li>
+            <li><a href="{% url 'courses' %}" class="mobile-nav-link">Certifications</a></li>
+            <li><a href="{% url 'internships' %}" class="mobile-nav-link">Internships</a></li>
+            {% if user.is_staff %}
+                <li><a href="{% url 'add_notice' %}" class="mobile-nav-link">Admin</a></li>
+            {% endif %}
+        </ul>
+    </nav>
+    
+    <!-- Main Content -->
+    <main class="main-content">
+        {% if messages %}
+            <div class="messages-container">
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">
+                        {{ message }}
+                        <button class="alert-close">&times;</button>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        
+        {% block content %}{% endblock %}
+    </main>
+    
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>{{ college_info.name|default:"College of Commerce , Arts & Science" }}</h3>
+                    <p>Excellence in Education</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="{% url 'resources' %}">Resources</a></li>
+                        <li><a href="{% url 'courses' %}">Certifications</a></li>
+                        <li><a href="{% url 'internships' %}">Internships</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>{{ college_info.email|default:"info@college.edu" }}</p>
+                    <p>{{ college_info.phone|default:"+91 12345 67890" }}</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 COCAS. All Rights Reserved.<br>Thoughtfully Designed By<br> By BCA 2nd Year</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- JavaScript Files -->
+    <script src="{% static 'js/main.js' %}"></script>
+    <script src="{% static 'js/mobile-menu.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
